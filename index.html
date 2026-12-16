@@ -4,97 +4,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>جهان دانش | دنیای علم و آگاهی</title>
+<title>جهان دانش | دریچه‌ای به سوی دانایی</title>
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f5f7fb;color:#243047;line-height:2}
-header{background:#102b50;color:white;text-align:center;padding:38px 15px}
-header h1{font-size:34px;margin:0}
-header p{color:#e2eaf5}
-nav{background:#194778;padding:13px;text-align:center;position:sticky;top:0;z-index:5}
-nav a{color:white;text-decoration:none;margin:8px 12px;display:inline-block}
-.hero{background:linear-gradient(135deg,#15365d,#287da0);color:white;text-align:center;padding:75px 15px}
-.hero h2{font-size:30px}
-.hero p{font-size:19px}
-main{max-width:1100px;margin:auto;padding:35px 18px}
-h2.section-title{color:#194778;border-right:7px solid #d6a83d;padding-right:15px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:white;border-radius:18px;padding:23px;box-shadow:0 5px 20px #172b5012}
-.card h3{color:#194778}
-.card p{color:#596579}
-.card a{display:inline-block;color:#a77a18;text-decoration:none;font-weight:bold}
-.icon{font-size:36px}
-article{background:white;border-radius:15px;padding:25px;margin:22px 0}
-footer{background:#102b50;color:white;text-align:center;padding:25px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#f4f7fb;color:#243247;line-height:2}
+header{background:linear-gradient(120deg,#071d3b,#124d70);color:white;padding:28px 18px;text-align:center}
+header h1{font-size:35px;color:#f4d27a}
+header p{color:#e2eaf4}
+nav{background:#092c4d;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px}
+nav a{color:white;text-decoration:none;padding:8px 13px;border-radius:20px}
+nav a:hover{background:#c99c42;color:#102b46}
+.hero{padding:65px 20px;text-align:center;background:linear-gradient(120deg,#e4edf7,#fff7e4)}
+.hero h2{font-size:30px;color:#123b60}
+.hero p{max-width:650px;margin:15px auto}
+.btn{display:inline-block;background:#b78b35;color:white;text-decoration:none;padding:10px 25px;border-radius:25px;margin-top:15px}
+.container{max-width:1100px;margin:auto;padding:35px 18px}
+.heading{text-align:center;color:#123b60;margin-bottom:25px;font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:white;border-radius:15px;padding:23px;box-shadow:0 4px 18px #18385812;border-bottom:3px solid #c49a48}
+.card h3{color:#164c70;margin-bottom:10px}
+.card p{color:#596779}
+.icon{font-size:32px}
+.quote{background:#0d3658;color:white;text-align:center;padding:35px 20px;border-radius:15px}
+.quote h2{color:#f3d27e}
+footer{background:#071d3b;color:#e8edf4;text-align:center;padding:25px}
+section{scroll-margin-top:15px}
 </style>
 </head>
 <body>
 
-<header>
+<header id="home">
 <h1>جهان دانش</h1>
-<p>دنیایی از علم، آگاهی، اندیشه و معرفت</p>
+<p>دریچه‌ای به سوی دانایی، ایمان، فرهنگ و روشنایی</p>
 </header>
 
 <nav>
 <a href="#home">خانه</a>
-<a href="#science">دانش</a>
+<a href="#quran">قرآن کریم</a>
+<a href="#hadith">احادیث</a>
+<a href="#sayings">آخرین سخنان</a>
 <a href="#creator">آفریدگار</a>
 <a href="#prophets">پیامبران</a>
-<a href="#history">تاریخ</a>
-<a href="#words">آخرین سخنان</a>
+<a href="#science">دانش</a>
+<a href="#online">آموزش آنلاین</a>
 </nav>
 
-<section class="hero" id="home">
+<div class="hero">
 <h2>به جهان دانش خوش آمدید</h2>
-<p>اینجا دریچه‌ای به سوی دانایی، روشنایی و شناخت جهان هستی است.</p>
+<p>دانایی چراغ زندگی است؛ با آموختن، اندیشیدن و شناخت جهان، راه آینده را روشن می‌سازیم.</p>
+<a class="btn" href="#sections">کشف دنیای دانش</a>
+</div>
+
+<main class="container" id="sections">
+<h2 class="heading">دنیای اندیشه و معرفت</h2>
+<div class="grid">
+<section class="card" id="quran">
+<div class="icon">📖</div>
+<h3>قرآن کریم</h3>
+<p>قرآن کریم کتاب هدایت، رحمت و چراغ راه زندگی انسان است.</p>
 </section>
 
-<main>
-<h2 class="section-title">دنیای دانش</h2>
-<div class="cards" id="science">
-<div class="card"><div class="icon">🔬</div><h3>علم و فناوری</h3><p>با تازه‌ترین دانش‌ها، اختراعات و پیشرفت‌های علمی آشنا شوید.</p></div>
-<div class="card"><div class="icon">🌌</div><h3>فضا و کیهان</h3><p>سفری شگفت‌انگیز به دنیای ستارگان، سیارات و کهکشان‌ها.</p></div>
-<div class="card"><div class="icon">🌿</div><h3>طبیعت و زندگی</h3><p>رازهای طبیعت، زمین، حیوانات و شگفتی‌های آفرینش.</p></div>
+<section class="card" id="hadith">
+<div class="icon">🌿</div>
+<h3>احادیث پیامبر ﷺ</h3>
+<p>آشنایی با سخنان ارزشمند پیامبر اسلام و آموزه‌های اخلاقی و انسانی.</p>
+</section>
+
+<section class="card" id="sayings">
+<div class="icon">💎</div>
+<h3>آخرین سخنان</h3>
+<p>سخنان حکیمانه درباره زندگی، امید، اخلاق، علم و ارزش‌های انسانی.</p>
+</section>
+
+<section class="card" id="creator">
+<div class="icon">🌙</div>
+<h3>رابطه انسان با آفریدگار</h3>
+<p>اندیشه درباره آفرینش، شکرگزاری، عبادت و شناخت پروردگار.</p>
+</section>
+
+<section class="card" id="prophets">
+<div class="icon">🕌</div>
+<h3>داستان پیامبران علیهم‌السلام</h3>
+<p>آشنایی با زندگی، دعوت، صبر و پیام‌های آموزنده پیامبران الهی.</p>
+</section>
+
+<section class="card" id="science">
+<div class="icon">🔬</div>
+<h3>دانش و فناوری</h3>
+<p>دنیای علم، اختراعات، فناوری‌های نوین و شگفتی‌های جهان هستی.</p>
+</section>
+
+<section class="card" id="online">
+<div class="icon">🎓</div>
+<h3>آموزش آنلاین</h3>
+<p>فضایی برای یادگیری، مطالعه و گسترش دانش در زمینه‌های گوناگون.</p>
+</section>
+
+<section class="card">
+<div class="icon">🌍</div>
+<h3>فرهنگ و تمدن</h3>
+<p>شناخت تاریخ، فرهنگ ملت‌ها و میراث ارزشمند بشری.</p>
+</section>
 </div>
-
-<h2 class="section-title" id="creator">رابطه انسان با آفریدگار</h2>
-<article>
-<h3>شناخت آفریدگار</h3>
-<p>انسان با اندیشه در جهان هستی، شگفتی‌های آفرینش و نعمت‌های زندگی، می‌تواند به شناخت عمیق‌تری از آفریدگار برسد.</p>
-<h3>شکرگزاری و عبادت</h3>
-<p>شکرگزاری، دعا، عبادت، مهربانی و نیکوکاری از راه‌های پرورش ارتباط معنوی انسان با پروردگار است.</p>
-<h3>اخلاق و معنویت</h3>
-<p>راستگویی، عدالت، گذشت، مهربانی و کمک به دیگران از ارزش‌های والای انسانی هستند.</p>
-</article>
-
-<h2 class="section-title" id="prophets">داستان پیامبران علیهم‌السلام</h2>
-<div class="cards">
-<div class="card"><div class="icon">📖</div><h3>حضرت آدم علیه‌السلام</h3><p>آغاز زندگی انسان و درس‌های توبه و بازگشت به سوی خداوند.</p></div>
-<div class="card"><div class="icon">⛵</div><h3>حضرت نوح علیه‌السلام</h3><p>داستان دعوت به ایمان، صبر و پایداری در راه حق.</p></div>
-<div class="card"><div class="icon">🕋</div><h3>حضرت ابراهیم علیه‌السلام</h3><p>الگوی ایمان، یکتاپرستی و تسلیم در برابر پروردگار.</p></div>
-<div class="card"><div class="icon">📜</div><h3>حضرت موسی علیه‌السلام</h3><p>داستان مبارزه با ستم و رهایی بنی‌اسرائیل.</p></div>
-<div class="card"><div class="icon">🌿</div><h3>حضرت عیسی علیه‌السلام</h3><p>دعوت به ایمان، مهربانی و پاکی.</p></div>
-<div class="card"><div class="icon">🌙</div><h3>حضرت محمد مصطفی ﷺ</h3><p>زندگی پیامبر اسلام، اخلاق نیکو و رحمت برای جهانیان.</p></div>
-</div>
-
-<h2 class="section-title" id="history">تاریخ و تمدن</h2>
-<div class="cards">
-<div class="card"><h3>تمدن‌های باستانی</h3><p>نگاهی به تمدن‌های بزرگ و تاریخ ملت‌ها.</p></div>
-<div class="card"><h3>شخصیت‌های تاریخی</h3><p>زندگی و اندیشه شخصیت‌های تأثیرگذار تاریخ.</p></div>
-</div>
-
-<h2 class="section-title" id="words">آخرین سخنان و پندها</h2>
-<article>
-<h3>سخنی برای زندگی</h3>
-<p>دانایی چراغ راه انسان است و مهربانی زیبایی زندگی.</p>
-<p>ارزش انسان به نیکی، صداقت و خدمتی است که به دیگران می‌کند.</p>
-</article>
 </main>
+
+<div class="container">
+<div class="quote">
+<h2>آخرین سخن</h2>
+<p>«وَقُل رَّبِّ زِدْنِي عِلْمًا»</p>
+<p>و بگو: پروردگارا، بر دانشم بیفزای.</p>
+<p>سوره طه، آیه ۱۱۴</p>
+</div>
+</div>
 
 <footer>
 <h3>جهان دانش</h3>
-<p>دانایی، معرفت و روشنایی برای همه</p>
+<p>دانایی، آگاهی و روشنایی برای همه</p>
 <p>© تمامی حقوق محفوظ است.</p>
 </footer>
 
