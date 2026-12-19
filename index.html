@@ -435,3 +435,205 @@ getSurahs();
 </body>
 </html>
 
+async function verseAction(index,action,article){
+ const v=verses[index];if(!v)return;
+ currentIndex=index;
+ const detail=article.querySelector('.verse-detail');
+ if(action==='translation'){
+  detail.innerHTML='';
+  const h=document.createElement('h4');h.textContent='ترجمه فارسی آیه';
+  const p=document.createElement('p');p.textContent=v.translation||'ترجمه این آیه در دسترس نیست.';
+  detail.append(h,p);detail.classList.add('show');
+ }
+ if(action==='tafsir'){
+  detail.innerHTML='<h4>تفسیر آیه</h4><p>در حال دریافت تفسیر…</p>';detail.classList.add('show');
+  const edition=$('tafsir').value;
+  if(!edition){detail.innerHTML='<h4>تفسیر آیه</h4><p>در حال حاضر منبع تفسیر فارسی در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.</p>';return;}
+  try{
+   const data=await api('/ayah/'+v.global+'/'+edition);
+   detail.innerHTML='';
+   const h=document.createElement('h4');h.textContent='تفسیر آیه';
+   const p=document.createElement('p');p.textContent=data.text||'متن تفسیر دریافت نشد.';
+   detail.append(h,p);
+  }catch(e){detail.innerHTML='<h4>تفسیر آیه</h4><p>دریافت تفسیر ممکن نشد. لطفاً اتصال اینترنت را بررسی کنید.</p>';}
+ }
+ if(action==='play'){
+  const reciter=article.querySelector('.verse-reciter select').value;
+  if(activeAyahIndex===index&&audio.src&&!audio.paused){stop();return;}
+  await playAyah(index,reciter);
+ }
+ if(action==='mark'){
+  try{
+   localStorage.setItem('jahanDaneshBookmark',JSON.stringify({surah:currentSurah,ayah:index+1}));
+   say('نشانه مطالعه این آیه ذخیره شد.');
+  }catch(e){say('ذخیره نشانه ممکن نشد.');}
+ }
+ if(action==='share')await shareAyah(index);
+}
+async function playAyah(index,reciter){
+ const v=verses[index];if(!v)return;
+ const request=++playRequestId;
+ try{
+  audio.pause();audio.removeAttribute('src');audio.load();
+  activeAyahIndex=index;playing=true;currentIndex=index;
+  highlightPlayingAyah(index);updateAyahPlayButtons();updateSurahPlayButton();
+  $('audioLabel').textContent='در حال آماده‌سازی تلاوت آیه '+toFaDigits(v.number)+' با صدای '+(reciterNames[reciter]||'قاری انتخاب‌شده');
+  const data=await api('/ayah/'+v.global+'/'+reciter);
+  if(request!==playRequestId)return;
+  if(!data.audio)throw new Error('Audio unavailable');
+  audio.src=data.audio;audio.load();
+  await audio.play();
+  if(request!==playRequestId)return;
+  playing=true;updateAyahPlayButtons();updateSurahPlayButton();
+  $('audioLabel').textContent='در حال پخش آیه '+toFaDigits(v.number)+' با صدای '+(reciterNames[reciter]||'قاری انتخاب‌شده');
+ }catch(e){
+  if(request!==playRequestId)return;
+  playing=false;activeAyahIndex=-1;updateAyahPlayButtons();updateSurahPlayButton();
+  $('audioLabel').textContent='پخش آیه ممکن نشد. اتصال اینترنت یا دسترسی صوت را بررسی کنید.';
+ }
+}
+async function playSurah(){
+ if(!verses.length){say('ابتدا یک سوره انتخاب کنید.');return;}
+ const reciter=$('reciter').value;
+ const request=++playRequestId;
+ try{
+  audio.pause();audio.removeAttribute('src');audio.load();
+  activeAyahIndex=-1;playing=true;
+  updateAyahPlayButtons();updateSurahPlayButton();
+  $('audioLabel').textContent='در حال آماده‌سازی تلاوت کامل سوره…';
+  const data=await api('/surah/'+currentSurah+'/'+reciter);
+  if(request!==playRequestId)return;
+  if(!data.audio)throw new Error('Audio unavailable');
+  audio.src=data.audio;audio.load();
+  await audio.play();
+  if(request!==playRequestId)return;
+  $('audioLabel').textContent='در حال پخش کامل سوره با صدای '+(reciterNames[reciter]||'قاری انتخاب‌شده');
+ }catch(e){
+  if(request!==playRequestId)return;
+  playing=false;activeAyahIndex=-1;updateAyahPlayButtons();updateSurahPlayButton();
+  $('audioLabel').textContent='پخش سوره ممکن نشد. اتصال اینترنت را بررسی کنید.';
+ }
+}
+async function shareAyah(index){
+ const v=verses[index];if(!v)return;
+ const text='قرآن کریم\nسوره '+currentSurah+'، آیه '+v.number+'\n'+v.text+'\n\nترجمه:\n'+(v.translation||'')+'\n\nاز وب‌سایت جهان دانش';
+ try{
+  if(navigator.share){
+   await navigator.share({title:'آیه‌ای از قرآن کریم',text});
+  }else if(navigator.clipboard){
+   await navigator.clipboard.writeText(text);
+   say('متن آیه و ترجمه کاپی شد؛ اکنون می‌توانید آن را به اشتراک بگذارید.');
+  }else{
+   say('اشتراک‌گذاری در این مرورگر پشتیبانی نمی‌شود.');
+  }
+ }catch(e){}
+}
+function saveOffline(){
+ if(!verses.length){say('ابتدا یک سوره انتخاب کنید.');return;}
+ const content=[
+  'جهان دانش ـ قرآن کریم',
+  'سوره '+currentSurah,
+  'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+  ...verses.map(v=>'آیه '+v.number+'\n'+v.text+'\nترجمه: '+(v.translation||'ترجمه موجود نیست'))
+ ].join('\n\n');
+ const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='quran-surah-'+currentSurah+'.txt';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ say('فایل متنی سوره برای استفاده آفلاین آماده شد.');
+}
+function saveBookmark(){
+ if(!verses.length){say('ابتدا یک سوره انتخاب کنید.');return;}
+ try{
+  localStorage.setItem('jahanDaneshBookmark',JSON.stringify({surah:currentSurah,ayah:currentIndex+1}));
+  say('نشانی مطالعه شما ذخیره شد.');
+ }catch(e){say('ذخیره نشانه مطالعه ممکن نشد.');}
+}
+async function resumeBookmark(){
+ try{
+  const item=JSON.parse(localStorage.getItem('jahanDaneshBookmark')||'null');
+  if(!item){say('هنوز نشانه‌ای ذخیره نشده است.');return;}
+  surahSelect.value=String(item.surah);
+  await loadSurah();
+  jumpToAyah(String(Number(item.ayah)-1));
+  say('مطالعه از نشانی ذخیره‌شده ادامه یافت.');
+ }catch(e){say('بازیابی نشانه مطالعه ممکن نشد.');}
+}
+surahSelect.addEventListener('change',loadSurah);
+$('bottomSurah').addEventListener('change',()=>{
+ if($('bottomSurah').value){
+  surahSelect.value=$('bottomSurah').value;
+  loadSurah();
+ }
+});
+$('ayahSelect').addEventListener('change',e=>jumpToAyah(e.target.value));
+$('bottomAyah').addEventListener('change',e=>jumpToAyah(e.target.value));
+$('playSurah').addEventListener('click',()=>{
+ if(playing&&activeAyahIndex===-1){stop();return;}
+ if(audio.src&&audio.paused&&activeAyahIndex>=0){
+  audio.play().then(()=>{
+   playing=true;updateAyahPlayButtons();updateSurahPlayButton();
+   $('audioLabel').textContent='ادامه تلاوت آیه';
+  }).catch(()=>say('ادامه پخش ممکن نشد.'));
+  return;
+ }
+ playSurah();
+});
+$('saveSurah').addEventListener('click',saveOffline);
+$('bookmark').addEventListener('click',saveBookmark);
+$('resume').addEventListener('click',resumeBookmark);
+$('previousSurah').addEventListener('click',()=>{
+ if(currentSurah>1){surahSelect.value=String(currentSurah-1);loadSurah();}
+ else say('این نخستین سوره قرآن کریم است.');
+});
+$('nextSurah').addEventListener('click',()=>{
+ if(currentSurah<114){surahSelect.value=String(currentSurah+1);loadSurah();}
+ else say('این آخرین سوره قرآن کریم است.');
+});
+$('prevAyah').addEventListener('click',()=>{
+ if(!verses.length)return;
+ if(currentIndex>0)jumpToAyah(String(currentIndex-1));
+ else say('این نخستین آیه سوره است.');
+});
+$('nextAyah').addEventListener('click',()=>{
+ if(!verses.length)return;
+ if(currentIndex<verses.length-1)jumpToAyah(String(currentIndex+1));
+ else say('این آخرین آیه سوره است.');
+});
+audio.addEventListener('play',()=>{
+ playing=true;updateAyahPlayButtons();updateSurahPlayButton();
+});
+audio.addEventListener('pause',()=>{
+ if(audio.ended)return;
+ playing=false;updateAyahPlayButtons();updateSurahPlayButton();
+});
+audio.addEventListener('ended',()=>{
+ playing=false;activeAyahIndex=-1;
+ document.querySelectorAll('.verse.verse-playing').forEach(x=>x.classList.remove('verse-playing'));
+ updateAyahPlayButtons();updateSurahPlayButton();
+ $('audioLabel').textContent='تلاوت به پایان رسید.';
+});
+$('contactForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('visitorName').value.trim();
+ const message=$('visitorMessage').value.trim();
+ if(!message){$('contactStatus').textContent='لطفاً پیام خود را بنویسید.';return;}
+ const text='پیام به جهان دانش\nنام: '+name+'\nپیام: '+message;
+ try{
+  if(navigator.share){
+   await navigator.share({title:'پیام به جهان دانش',text});
+   $('contactStatus').textContent='پنجره اشتراک‌گذاری باز شد.';
+  }else if(navigator.clipboard){
+   await navigator.clipboard.writeText(text);
+   $('contactStatus').textContent='پیام کاپی شد؛ می‌توانید آن را ارسال کنید.';
+  }else{
+   $('contactStatus').textContent='امکان اشتراک‌گذاری در این مرورگر فراهم نیست.';
+  }
+ }catch(err){}
+});
+init();
+</script>
+</body>
+</html>
