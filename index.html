@@ -2,123 +2,1009 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="جهان دانش؛ دریچه‌ای به سوی قرآن، علم، فرهنگ و آگاهی">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071b3b">
+<meta name="description" content="جهان دانش؛ دریچه‌ای به سوی قرآن، علم، فرهنگ و آگاهی">
 <title>جهان دانش | دنیای علم و آگاهی</title>
+
 <style>
-:root{--navy:#071b3b;--blue:#123967;--gold:#d8b45c;--cream:#fffaf0;--ink:#203047;--muted:#68758a;--line:#e9dfca;--green:#174c3b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f5f3ed;color:var(--ink);line-height:1.9}a{text-decoration:none;color:inherit}button,select,input,textarea{font:inherit}button{cursor:pointer}
-header{background:linear-gradient(135deg,#06152f,#123d70);color:#fff;padding:16px 5%;border-bottom:3px solid var(--gold)}
-.top{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.logo{display:flex;align-items:center;gap:13px}.logo-mark{width:54px;height:54px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:27px}.logo h1{margin:0;color:#f5d88e;font-size:25px}.logo small{color:#d9e5f5}
-nav{background:#0b2346;color:white;position:sticky;top:0;z-index:20;border-bottom:1px solid #c8a64d}.nav-inner{max-width:1200px;margin:auto;padding:10px 4%;display:flex;gap:19px;overflow-x:auto;white-space:nowrap}nav a{font-size:14px}nav a:hover{color:#f5d88e}
-.hero{min-height:360px;padding:65px 6%;display:grid;place-items:center;text-align:center;color:white;background:radial-gradient(circle at 50% 40%,#234f7d 0,#102e58 40%,#07172f 100%);position:relative;overflow:hidden}.hero:before{content:"۞";position:absolute;font-size:320px;color:#d8b45c12;top:-65px;right:5%}.hero-content{max-width:850px;position:relative}.ornament{color:var(--gold);font-size:23px}.hero h2{font-size:clamp(30px,5vw,47px);color:#f4d78e;margin:10px 0}.hero p{font-size:16px;color:#e1e9f4}
-.btn{display:inline-block;padding:10px 20px;border-radius:28px;background:var(--gold);color:#142746;font-weight:bold;margin:5px;border:0}.btn.outline{background:transparent;color:white;border:1px solid var(--gold)}.container{max-width:1150px;margin:auto;padding:32px 5%}.section-title{text-align:center;margin-bottom:23px}.section-title h2{color:#102e5c;margin:0;font-size:27px}.section-title span{color:#b38b32}.section-title p{color:var(--muted);margin:5px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 18px #1427460c}.card h3{color:#173b68;margin:5px 0}.card .symbol{font-size:30px;color:#b38b32}.card p{color:#596579;font-size:14px}
-.panel{background:linear-gradient(135deg,#0b2346,#174675);color:white;border-radius:18px;padding:22px;border:1px solid var(--gold);box-shadow:0 12px 30px #071b3b18}.panel h2{color:#f3d68c;margin-top:0}
-select,input,textarea{width:100%;padding:11px;border:1px solid #d9d4c8;border-radius:9px;background:white;color:#17243a}.reciter-choice{margin-top:14px;padding:13px 15px;border:2px solid #c9ad67;border-radius:13px;background:linear-gradient(135deg,#fffaf0,#f5edda);box-shadow:0 3px 12px rgba(7,27,59,.08)}.reciter-heading{font-weight:800;color:#17345a;font-size:15px}.reciter-choice label{color:#34465e;font-weight:700}.reciter-choice select{border:1.5px solid #b99a52;font-weight:700}.reciter-choice p{margin:8px 0 0;color:#647086;font-size:12px}label{display:block;margin:9px 0 5px;font-size:14px}.control-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.control-grid .btn{width:100%;margin:5px 0}.status{font-size:13px;color:#f4e5b9;min-height:25px}.muted{color:var(--muted);font-size:13px}
-.quran-shell{margin-top:18px;background:#fffdf7;border:1px solid #d6b45c;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px #1d2d4310}
-.quran-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 17px;background:#f7f0df;border-bottom:1px solid var(--line)}
-.quran-toolbar strong{color:#173b68}.toolbar-actions{display:flex;gap:7px;flex-wrap:wrap}.small-btn{border:1px solid #c9ad67;background:#fffaf0;color:#243a55;border-radius:20px;padding:6px 12px;font-size:12px}
-.mushaf-heading{text-align:center;padding:19px 10px 5px;color:#9a742d}.mushaf-heading h3{font-size:23px;margin:2px;color:#173b68}.mushaf-heading p{margin:0;font-size:12px;color:#8b8069}
-.verses{padding:10px 18px 22px}.surah-basmala{direction:rtl;text-align:center;font-family:'Times New Roman',serif;font-size:clamp(25px,4vw,32px);line-height:2;padding:12px 8px 18px;margin:0 auto 8px;color:#173f35;border-bottom:1px double #c6a24c;max-width:620px}.verse{position:relative;padding:18px 14px;border-bottom:1px solid #eee6d6;text-align:center;cursor:pointer;border-radius:10px;transition:.2s}.verse:hover,.verse.selected{background:#f7f1e2}.verse.verse-playing{background:#e8f2ff;border:1px solid #7eb3ed;box-shadow:inset 4px 0 0 #2878c7}.verse.verse-playing .verse-ar{color:#1559a6}.verse.verse-playing .verse-number{border-color:#2878c7;color:#1559a6;background:#fff}.verse-ar{font-family:"Times New Roman",serif;font-size:clamp(25px,4vw,32px);line-height:2.25;color:#173f35}.verse-number{display:inline-grid;place-items:center;width:27px;height:27px;border:1px solid #c6a24c;border-radius:50%;font:12px Tahoma;color:#9a742d;margin:0 5px}.verse-hint{font-size:14px;font-weight:700;color:#71551d;margin-top:8px;letter-spacing:0;line-height:1.9}.verse-actions{display:none;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px}.verse-reciter{flex:1 1 100%;max-width:420px;margin:0 auto 5px;padding:10px 12px;border:1.5px solid #c9ad67;border-radius:12px;background:linear-gradient(135deg,#fffaf0,#f5edda);text-align:right}.verse-reciter label{display:block;margin:0 0 5px;color:#17345a;font-weight:800;font-size:13px}.verse-reciter select{width:100%;padding:9px;border:1.5px solid #b99a52;border-radius:8px;background:#fff;font-weight:700;color:#17345a}.verse.selected .verse-actions{display:flex}.verse-action{border:1px solid #b99a50;background:#fffdf7;color:#173653;border-radius:22px;padding:9px 15px;font-size:14px;font-weight:700;line-height:1.6;min-height:42px;box-shadow:0 2px 5px #14274610}.verse-action:focus-visible,.verse-action:hover{outline:2px solid #b38b32;outline-offset:2px;background:#f8efd9}.verse-detail{display:none;text-align:right;background:#fff9e9;border:1px solid #ead9aa;border-radius:10px;padding:14px;margin:12px 0 0;font-size:15px;line-height:2;color:#514832}.verse-detail.show{display:block}.verse-detail h4{margin:0 0 5px;color:#8a6725}.verse-detail p{margin:3px 0}
-.bottom-quran-nav select{width:100%;padding:11px;border:1px solid #c9ad67;border-radius:10px;background:#fff;color:#243a55;font:inherit}.audio-box{background:#f7f0df;border-top:1px solid var(--line);padding:14px 17px}.audio-box audio{width:100%;height:42px}.audio-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.audio-actions button{border:1px solid #c9ad67;background:#fffaf0;border-radius:20px;padding:7px 13px;color:#243a55;font-size:12px}
-.page-nav{display:flex;justify-content:center;align-items:center;gap:10px;padding:12px;flex-wrap:wrap}.page-nav button{border:1px solid #c9ad67;background:white;border-radius:20px;padding:7px 14px;color:#243a55}
-footer{background:#071b3b;color:#e4eaf3;text-align:center;padding:28px 15px;border-top:3px solid var(--gold)}footer strong{color:#f2d58b}
-@media(max-width:600px){.hero{padding:48px 5%;min-height:320px}.hero p{font-size:14px}.container{padding:25px 4%}.logo h1{font-size:21px}.verses{padding:7px 9px 16px}.verse{padding:13px 5px}.quran-toolbar{padding:10px}.mushaf-heading h3{font-size:20px}}
+:root{
+ --navy:#071b3b;
+ --blue:#123d70;
+ --blue2:#1b548b;
+ --gold:#d5ad55;
+ --gold-light:#f3dda0;
+ --cream:#faf8f1;
+ --white:#ffffff;
+ --text:#263449;
+ --muted:#718096;
+ --border:#e8e1d2;
+ --shadow:0 12px 35px rgba(7,27,59,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:var(--cream);
+ color:var(--text);
+ line-height:1.9;
+}
+button,input,select{font-family:inherit}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,92%);margin:auto}
+
+.topbar{
+ background:#04142e;
+ color:#e9d8ad;
+ text-align:center;
+ padding:7px 12px;
+ font-size:12px;
+}
+header{
+ background:linear-gradient(135deg,#061631,#123d70);
+ color:white;
+ position:relative;
+ overflow:hidden;
+}
+header:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background-image:radial-gradient(#d5ad5522 1px,transparent 1px);
+ background-size:22px 22px;
+ pointer-events:none;
+}
+.hero{
+ position:relative;
+ text-align:center;
+ padding:42px 15px 35px;
+}
+.logo{
+ width:76px;height:76px;
+ margin:auto auto 12px;
+ border:2px solid var(--gold);
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ color:var(--gold-light);
+ font-size:38px;
+ background:#ffffff0c;
+ box-shadow:0 0 25px #d5ad5533;
+}
+.hero h1{
+ margin:0;
+ font-size:clamp(30px,6vw,48px);
+ color:#f5dfaa;
+ letter-spacing:1px;
+}
+.hero p{
+ margin:8px 0 0;
+ color:#e0e8f2;
+ font-size:15px;
+}
+.hero .motto{
+ color:#e4c779;
+ margin-top:14px;
+ font-size:14px;
+}
+nav{
+ position:relative;
+ background:#04142e;
+ border-top:1px solid #d5ad5544;
+}
+.nav-inner{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:4px;
+ padding:8px 0;
+}
+nav a{
+ color:#f4ead2;
+ padding:8px 13px;
+ border-radius:8px;
+ font-size:13px;
+ transition:.2s;
+}
+nav a:hover,nav a.active{
+ background:#d5ad55;
+ color:#071b3b;
+}
+.menu-toggle{
+ display:none;
+ background:none;
+ color:white;
+ border:1px solid #d5ad5588;
+ border-radius:8px;
+ padding:7px 12px;
+ margin:8px 4%;
+ font-size:14px;
+}
+.hero-actions{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:22px;
+}
+.btn{
+ display:inline-block;
+ border:0;
+ border-radius:9px;
+ padding:10px 19px;
+ font-size:14px;
+ cursor:pointer;
+ transition:.2s;
+}
+.btn-gold{background:var(--gold);color:#071b3b;font-weight:bold}
+.btn-outline{border:1px solid var(--gold);color:#f5dfaa;background:transparent}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.section{padding:48px 0}
+.section-title{
+ text-align:center;
+ margin:0 0 8px;
+ color:var(--navy);
+ font-size:25px;
+}
+.section-subtitle{
+ text-align:center;
+ color:var(--muted);
+ margin:0 auto 28px;
+ max-width:650px;
+ font-size:14px;
+}
+.title-line{
+ width:75px;height:3px;
+ background:var(--gold);
+ margin:12px auto 25px;
+ border-radius:5px;
+}
+.welcome{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:25px;
+ box-shadow:var(--shadow);
+ text-align:center;
+}
+.welcome h2{color:var(--blue);margin-top:0}
+.welcome p{margin-bottom:0;color:#596579}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:17px;
+}
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:22px 18px;
+ text-align:center;
+ box-shadow:0 5px 18px #071b3b0a;
+ transition:.25s;
+}
+.card:hover{
+ transform:translateY(-5px);
+ box-shadow:var(--shadow);
+ border-color:#d5ad5599;
+}
+.card .symbol{
+ font-size:34px;
+ color:#b38b32;
+ margin-bottom:7px;
+}
+.card h3{color:var(--blue);margin:5px 0 8px;font-size:17px}
+.card p{color:#596579;font-size:13px;margin:0 0 14px}
+.card a{
+ display:inline-block;
+ color:#9a762b;
+ border-bottom:1px solid var(--gold);
+ font-size:13px;
+ padding:2px 4px;
+}
+.panel{
+ background:linear-gradient(135deg,#0b2346,#174675);
+ color:white;
+ border-radius:18px;
+ padding:25px;
+ border:1px solid var(--gold);
+ box-shadow:var(--shadow);
+}
+.panel h2{color:#f3d68b;margin-top:0}
+.panel p{color:#e4eaf2}
+.quran-section{
+ background:linear-gradient(180deg,#f7f3e8,#fff);
+ border-top:1px solid var(--border);
+ border-bottom:1px solid var(--border);
+}
+.quran-intro{
+ text-align:center;
+ margin-bottom:25px;
+}
+.quran-intro .bismillah{
+ color:#98752d;
+ font-size:25px;
+ margin:8px 0;
+}
+.quran-box{
+ background:white;
+ border:1px solid #e5d6b3;
+ border-radius:18px;
+ padding:22px;
+ box-shadow:var(--shadow);
+}
+.quran-controls{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:12px;
+ margin-bottom:20px;
+}
+.field label{
+ display:block;
+ font-size:13px;
+ color:var(--blue);
+ margin-bottom:5px;
+ font-weight:bold;
+}
+.field select,.field input{
+ width:100%;
+ border:1px solid #d9d4c8;
+ background:#fff;
+ border-radius:9px;
+ padding:11px;
+ color:var(--text);
+ outline:none;
+ font-size:14px;
+}
+.field select:focus,.field input:focus{
+ border-color:var(--gold);
+ box-shadow:0 0 0 3px #d5ad5522;
+}
+.quran-buttons{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ justify-content:center;
+ margin:15px 0;
+}
+.quran-buttons button{
+ border:0;
+ border-radius:8px;
+ padding:10px 15px;
+ background:var(--blue);
+ color:white;
+ cursor:pointer;
+ font-size:13px;
+}
+.quran-buttons button.gold{background:#c49a42;color:#071b3b}
+.quran-status{
+ text-align:center;
+ color:var(--muted);
+ font-size:13px;
+ padding:10px;
+}
+.ayah-list{
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ margin-top:20px;
+}
+.ayah{
+ background:#fffdf8;
+ border:1px solid #eadfca;
+ border-radius:12px;
+ padding:17px;
+ cursor:pointer;
+ transition:.2s;
+}
+.ayah:hover,.ayah.selected{
+ border-color:var(--gold);
+ background:#fff9e9;
+}
+.ayah-number{
+ display:inline-grid;
+ place-items:center;
+ width:30px;height:30px;
+ border-radius:50%;
+ background:#f2e4c1;
+ color:#80601d;
+ font-size:12px;
+ margin-left:8px;
+}
+.ayah-text{
+ font-family:"Traditional Arabic",Tahoma,serif;
+ font-size:24px;
+ line-height:2.2;
+ color:#172d4b;
+}
+.ayah-hint{
+ color:#9a7a38;
+ font-size:11px;
+ margin-top:7px;
+}
+.ayah-panel{
+ display:none;
+ margin-top:18px;
+ padding:18px;
+ border:1px solid var(--gold);
+ border-radius:13px;
+ background:#fffaf0;
+}
+.ayah-panel.show{display:block}
+.ayah-panel h3{margin-top:0;color:var(--blue)}
+.ayah-panel p{font-size:14px}
+.ayah-panel-actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+}
+.ayah-panel-actions button{
+ background:var(--blue);
+ color:white;
+ border:0;
+ padding:8px 12px;
+ border-radius:7px;
+ cursor:pointer;
+}
+.ayah-panel-actions button:last-child{background:#b38b32;color:#071b3b}
+.audio-box{
+ margin-top:15px;
+ padding:12px;
+ background:#f7f3e8;
+ border-radius:10px;
+}
+audio{width:100%;margin-top:8px}
+.feature-strip{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:13px;
+ margin-top:22px;
+}
+.feature{
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:16px;
+ text-align:center;
+}
+.feature strong{display:block;color:var(--blue)}
+.feature span{font-size:12px;color:var(--muted)}
+.quote{
+ text-align:center;
+ background:linear-gradient(135deg,#0b2346,#174675);
+ color:white;
+ padding:35px 20px;
+ border-radius:18px;
+}
+.quote h2{color:#f3d68b}
+.quote p{font-size:18px;line-height:2}
+.quote small{color:#e8d39e}
+.book-list{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
+}
+.book{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:18px;
+}
+.book h3{color:var(--blue);margin-top:0}
+.book p{font-size:13px;color:var(--muted)}
+footer{
+ background:#04142e;
+ color:#e8e0cf;
+ padding:35px 0 15px;
+ text-align:center;
+}
+footer h2{color:#f0d58f}
+footer p{font-size:13px;color:#c7d0dc}
+.footer-links{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:15px;
+ margin:15px 0;
+}
+.footer-links a{font-size:13px;color:#f0d58f}
+.copyright{
+ border-top:1px solid #ffffff22;
+ margin-top:20px;
+ padding-top:14px;
+ font-size:11px;
+ color:#aeb9c9;
+}
+.hidden{display:none!important}
+@media(max-width:700px){
+ .hero{padding:30px 12px}
+ .menu-toggle{display:block}
+ .nav-inner{display:none;flex-direction:column;align-items:stretch;padding:5px 4% 12px}
+ .nav-inner.open{display:flex}
+ nav a{text-align:center}
+ .section{padding:35px 0}
+ .quran-box{padding:14px}
+ .ayah-text{font-size:21px}
+}
 </style>
 </head>
-<body>
-<header><div class="top"><div class="logo"><div class="logo-mark">۞</div><div><h1>جهان دانش</h1><small>دنیای علم، ایمان و آگاهی</small></div></div><div>✨ به سوی دانایی و روشنایی</div></div></header>
-<nav><div class="nav-inner"><a href="#home">صفحه اصلی</a><a href="#quran">قرآن کریم</a><a href="#islam">معارف اسلامی</a><a href="#library">کتابخانه</a><a href="#education">آموزش</a><a href="#science">علم و دانش</a><a href="#culture">فرهنگ</a><a href="#contact">ارتباط با ما</a></div></nav>
-<section class="hero" id="home"><div class="hero-content"><div class="ornament">۞ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞</div><h2>به جهان دانش خوش آمدید</h2><p>دروازه‌ای به جهان قرآن، معرفت، علم، فرهنگ و تمدن؛ جایی برای آموختن، اندیشیدن و کشف زیبایی‌های آفرینش.</p><a class="btn" href="#quran">ورود به قرآن کریم</a><a class="btn outline" href="#library">کتابخانه دانش</a></div></section>
-<main>
-<section class="container" id="quran">
-<div class="section-title"><span>۞ قرآن نور هدایت ۞</span><h2>مصحف قرآن کریم</h2><p>تلاوت، مطالعه و تدبر در آیات کلام‌الله مجید</p></div>
-<div class="panel">
-<h2>گنجینه قرآن کریم</h2>
-<div class="control-grid">
-<div><label for="surah">انتخاب سوره (۱۱۴ سوره)</label><select id="surah"><option value="">در حال دریافت فهرست سوره‌ها…</option></select></div>
 
-<div><label for="ayahSelect">انتخاب مستقیم آیه</label><select id="ayahSelect" disabled><option value="">ابتدا سوره را انتخاب کنید</option></select></div>
-<div><label for="translation">ترجمه</label><select id="translation"><option value="fa.makarem">فارسی ـ مکارم شیرازی</option><option value="fa.ansarian">فارسی ـ حسین انصاریان</option></select></div>
-<div><label for="tafsir">تفسیر (در صورت پشتیبانی منبع)</label><select id="tafsir"><option value="">در حال بررسی منابع تفسیر…</option></select></div>
+<body>
+
+<div class="topbar">
+جهان دانش؛ دریچه‌ای به سوی دانایی، ایمان و آگاهی
 </div>
-<div hidden aria-hidden="true"><select id="reciter">
-<option value="ar.alafasy">مشاری العفاسی</option><option value="ar.minshawi">محمد صدیق منشاوی</option><option value="ar.abdurrahmaansudais">عبدالرحمن السدیس</option><option value="ar.mahermuaiqly">ماهر المعیقلی</option><option value="ar.hudhaify">علی حذیفی</option><option value="ar.muhammadayyoub">محمد ایوب</option><option value="ar.saoodshuraym">سعود الشریم</option><option value="ar.abdulbasitmurattal">عبدالباسط عبدالصمد</option>
-</select></div>
-<div class="control-grid" style="margin-top:12px">
-<button class="btn" id="playSurah" type="button" aria-pressed="false">▶ تلاوت سوره</button><button class="btn outline" id="saveSurah">ذخیره متن برای آفلاین</button>
-</div>
-<p id="quranStatus" class="status" aria-live="polite">برای آغاز، سوره موردنظر را انتخاب کنید. دریافت اولیه به اینترنت نیاز دارد.</p>
-</div>
-<div class="quran-shell">
-<div class="quran-toolbar"><strong id="readingLabel">مصحف شریف</strong><div class="toolbar-actions"><button class="small-btn" id="bookmark">☆ نشانه‌گذاری</button><button class="small-btn" id="resume">ادامه مطالعه</button></div></div>
-<div class="mushaf-heading"><div>۞ ۞ ۞</div><h3 id="surahTitle">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</h3><p id="surahMeta">متن عربی قرآن کریم با رسم‌الخط عثمانی</p></div>
-<div id="verses" class="verses"><p class="muted" style="text-align:center">پس از انتخاب سوره، آیات در اینجا نمایش داده می‌شوند.</p></div>
-<div class="audio-box"><audio id="audio" controls preload="none"></audio><div class="audio-actions"><span id="audioLabel" class="muted">برای پخش، یک سوره یا آیه را انتخاب کنید.</span></div></div>
-<div class="bottom-quran-nav" style="margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fffaf0"><h3 style="margin:0 0 12px;color:#243a55">رفتن مستقیم به سوره و آیه دلخواه</h3><div class="control-grid"><div><label for="bottomSurah">انتخاب سوره</label><select id="bottomSurah"><option value="">در حال دریافت فهرست سوره‌ها…</option></select></div><div><label for="bottomAyah">انتخاب شماره آیه</label><select id="bottomAyah" disabled><option value="">ابتدا سوره را انتخاب کنید</option></select></div></div><p class="muted" style="margin:10px 0 0">با انتخاب سوره، آیات همان سوره بارگذاری می‌شود؛ سپس شماره آیه را انتخاب کنید تا دقیقاً به همان آیه بروید.</p></div>
-</div>
-<p class="muted">یادآوری: متن و صوت هنگام اتصال به اینترنت از سرویس قرآن دریافت می‌شوند. ذخیره آفلاین متن سوره در این نسخه فراهم شده است؛ پخش صوت آفلاین و ذخیره کامل ۶۰۴ صفحه نیازمند توسعه و آزمون جداگانه است.</p>
+
+<header id="home">
+ <div class="hero">
+  <div class="logo">✧</div>
+  <h1>جهان دانش</h1>
+  <p>دنیای علم، ایمان، فرهنگ و آگاهی</p>
+  <div class="motto">«دانایی، چراغ راه زندگی است»</div>
+  <div class="hero-actions">
+   <a href="#quran" class="btn btn-gold">ورود به قرآن کریم</a>
+   <a href="#about" class="btn btn-outline">آشنایی با جهان دانش</a>
+  </div>
+ </div>
+
+ <nav>
+  <button class="menu-toggle" id="menuToggle">☰ فهرست بخش‌ها</button>
+  <div class="nav-inner" id="navInner">
+   <a href="#home">خانه</a>
+   <a href="#quran">قرآن کریم</a>
+   <a href="#religion">دین و معارف</a>
+   <a href="#prophets">داستان پیامبران</a>
+   <a href="#creator">رابطه با آفریدگار</a>
+   <a href="#hadith">احادیث نبوی</a>
+   <a href="#library">کتابخانه</a>
+   <a href="#science">علم و دانش</a>
+   <a href="#culture">فرهنگ و تمدن</a>
+   <a href="#contact">ارتباط با ما</a>
+  </div>
+ </nav>
+</header>
+
+<main>
+
+<section class="section" id="about">
+ <div class="container">
+  <div class="welcome">
+   <h2>به جهان دانش خوش آمدید</h2>
+   <div class="title-line"></div>
+   <p>
+    جهان دانش فضایی برای آموختن، اندیشیدن و شناخت بهتر جهان هستی است؛
+    جایی که معارف اسلامی، قرآن کریم، علم، فرهنگ، تاریخ و اندیشه
+    در کنار هم قرار می‌گیرند تا چراغی برای زندگی روشن کنند.
+   </p>
+  </div>
+ </div>
 </section>
-<section class="container" id="islam"><div class="section-title"><span>معرفت و بندگی</span><h2>دین و معارف اسلامی</h2><p>آشنایی با ایمان، اخلاق و راه روشن هدایت</p></div><div class="cards">
-<article class="card"><div class="symbol">☪</div><h3>رابطه انسان با آفریدگار</h3><p>اندیشه در آفرینش، شناخت پروردگار، دعا، عبادت و سپاس‌گزاری.</p></article>
-<article class="card"><div class="symbol">📖</div><h3>داستان پیامبران علیهم‌السلام</h3><p>زندگی پیامبران، دعوت به توحید، صبر و درس‌های ارزشمند زندگی آنان.</p></article>
-<article class="card"><div class="symbol">🌙</div><h3>سیره پیامبر اسلام ﷺ</h3><p>رحمت، مهربانی، عدالت و شیوه زندگی پیامبر بزرگ اسلام.</p></article>
-<article class="card"><div class="symbol">🤲</div><h3>اخلاق و عبادت</h3><p>نماز، روزه، صداقت، امانت‌داری، احترام و نیکی به دیگران.</p></article>
-<article class="card"><div class="symbol">📜</div><h3>احادیث نبوی</h3><p>آشنایی با سخنان پیامبر ﷺ و آموزه‌های اخلاقی و انسانی حدیث.</p></article><article class="card"><div class="symbol">✨</div><h3>آخرین سخنان</h3><p>آیات، احادیث و سخنان حکمت‌آموز برای اندیشه و زندگی بهتر.</p></article></div></section>
-<section class="container" id="library"><div class="section-title"><span>گنجینه دانایی</span><h2>کتابخانه جهان دانش</h2><p>دروازه‌ای به سوی مطالعه و پژوهش</p></div><div class="cards">
-<article class="card"><div class="symbol">📚</div><h3>کتاب‌های اسلامی</h3><p>قرآن، حدیث، تفسیر و سیره.</p></article><article class="card"><div class="symbol">🔬</div><h3>کتاب‌های علمی</h3><p>علوم طبیعی، فیزیک، کیمیا و زیست‌شناسی.</p></article><article class="card"><div class="symbol">🏛️</div><h3>تاریخ و تمدن</h3><p>تاریخ ملت‌ها و تمدن‌های جهان.</p></article><article class="card"><div class="symbol">📘</div><h3>ادبیات و فرهنگ</h3><p>شعر، داستان، زبان و هنر.</p></article></div></section>
-<section class="container" id="education"><div class="section-title"><h2>آموزش آنلاین</h2><p>یادگیری، سرمایه آینده است.</p></div><div class="cards"><article class="card"><h3>آموزش زبان‌ها</h3><p>فارسی، عربی و انگلیسی.</p></article><article class="card"><h3>مهارت‌های دیجیتال</h3><p>کمپیوتر، اینترنت و فناوری.</p></article><article class="card"><h3>آموزش قرآن</h3><p>روخوانی و آشنایی با تجوید.</p></article></div></section>
-<section class="container" id="science"><div class="section-title"><h2>علم و دانش</h2><p>کشف شگفتی‌های جهان هستی</p></div><div class="cards"><article class="card"><div class="symbol">🔭</div><h3>فضا و کیهان</h3><p>ستارگان، سیارات و رازهای آسمان.</p></article><article class="card"><div class="symbol">🧬</div><h3>علوم طبیعت</h3><p>زیست‌شناسی، زمین و محیط زیست.</p></article><article class="card"><div class="symbol">🤖</div><h3>فناوری</h3><p>هوش مصنوعی، اختراعات و نوآوری.</p></article></div></section>
-<section class="container" id="culture"><div class="section-title"><h2>فرهنگ و تمدن</h2><p>شناخت میراث و زیبایی‌های بشری</p></div><div class="cards"><article class="card"><h3>تاریخ و تمدن</h3><p>آشنایی با تمدن‌های بزرگ جهان.</p></article><article class="card"><h3>هنر و ادبیات</h3><p>شعر، خوشنویسی، معماری و هنر.</p></article><article class="card"><h3>جامعه و خانواده</h3><p>اخلاق اجتماعی، خانواده و هم‌زیستی.</p></article></div></section>
-<section class="container" id="contact"><div class="section-title"><h2>ارتباط با ما</h2><p>پیشنهادها و پرسش‌های خود را با ما در میان بگذارید.</p></div><div class="card"><form id="contactForm"><label for="visitorName">نام شما</label><input id="visitorName" required placeholder="نام خود را بنویسید"><label for="visitorMessage">پیام شما</label><textarea id="visitorMessage" rows="5" required placeholder="پرسش یا پیشنهاد خود را بنویسید"></textarea><button class="btn" type="submit">آماده‌سازی پیام</button><p id="contactStatus" class="muted">این فرم هنوز به سامانه ارسال پیام وصل نشده است.</p></form></div></section>
+
+<section class="section quran-section" id="quran">
+ <div class="container">
+  <div class="quran-intro">
+   <h2 class="section-title">قرآن کریم</h2>
+   <div class="title-line"></div>
+   <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+   <p class="section-subtitle">
+    کتاب هدایت، رحمت و روشنایی؛ همراه با متن آیات، تلاوت و امکانات مطالعه.
+   </p>
+  </div>
+
+  <div class="quran-box">
+   <div class="quran-controls">
+    <div class="field">
+     <label for="surahSelect">انتخاب سوره</label>
+     <select id="surahSelect">
+      <option value="">در حال دریافت فهرست سوره‌ها...</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="ayahNumber">شماره آیه</label>
+     <input id="ayahNumber" type="number" min="1" placeholder="شماره آیه">
+    </div>
+    <div class="field">
+     <label for="reciterSelect">انتخاب قاری</label>
+     <select id="reciterSelect">
+      <option value="ar.alafasy">مشاری العفاسی</option>
+      <option value="ar.abdurrahmaansudais">عبدالرحمن السدیس</option>
+      <option value="ar.husary">محمود خلیل الحصری</option>
+      <option value="ar.minshawi">محمد صدیق منشاوی</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="quran-buttons">
+    <button id="loadSurahBtn" class="gold">نمایش سوره</button>
+    <button id="goAyahBtn">رفتن به آیه</button>
+    <button id="playSurahBtn">پخش تلاوت سوره</button>
+    <button id="bookmarkBtn">ذخیره محل مطالعه</button>
+    <button id="resumeBtn">ادامه مطالعه</button>
+   </div>
+
+   <div class="quran-status" id="quranStatus">
+    برای آغاز، یک سوره را انتخاب کنید.
+   </div>
+
+   <div class="ayah-list" id="ayahList"></div>
+
+   <div class="ayah-panel" id="ayahPanel">
+    <h3 id="selectedAyahTitle">جزئیات آیه</h3>
+    <div class="ayah-panel-actions">
+     <button id="playAyahBtn">شنیدن تلاوت آیه</button>
+     <button id="translationBtn">نمایش ترجمه</button>
+     <button id="tafsirBtn">نمایش تفسیر</button>
+     <button id="closeAyahPanel">بستن</button>
+    </div>
+    <div id="translationText" class="hidden">
+     <p><strong>ترجمه آیه:</strong></p>
+     <p id="translationContent"></p>
+    </div>
+    <div id="tafsirText" class="hidden">
+     <p><strong>تفسیر آیه:</strong></p>
+     <p id="tafsirContent"></p>
+    </div>
+    <div class="audio-box">
+     <audio id="quranAudio" controls preload="none"></audio>
+    </div>
+   </div>
+
+   <div class="feature-strip">
+    <div class="feature">
+     <strong>۱۱۴ سوره</strong>
+     <span>فهرست سوره‌های قرآن کریم</span>
+    </div>
+    <div class="feature">
+     <strong>تلاوت قرآن</strong>
+     <span>انتخاب قاری و شنیدن آیات</span>
+    </div>
+    <div class="feature">
+     <strong>ترجمه و تفسیر</strong>
+     <span>نمایش به انتخاب خواننده</span>
+    </div>
+    <div class="feature">
+     <strong>نشان‌گذاری</strong>
+     <span>ذخیره محل مطالعه</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="religion">
+ <div class="container">
+  <h2 class="section-title">دین و معارف اسلامی</h2>
+  <div class="title-line"></div>
+  <p class="section-subtitle">
+   آشنایی با ایمان، اخلاق، عبادت و آموزه‌های ارزشمند اسلام.
+  </p>
+  <div class="cards">
+   <article class="card">
+    <div class="symbol">☪</div>
+    <h3>عقاید اسلامی</h3>
+    <p>شناخت اصول ایمان و مبانی اعتقادی اسلام.</p>
+   </article>
+   <article class="card">
+    <div class="symbol">۞</div>
+    <h3>اخلاق و عبادت</h3>
+    <p>راه‌های پرورش اخلاق نیک و بندگی خداوند.</p>
+   </article>
+   <article class="card">
+    <div class="symbol">📖</div>
+    <h3>سیره پیامبر اسلام ﷺ</h3>
+    <p>درس‌هایی از زندگی و رفتار پیامبر رحمت.</p>
+   </article>
+   <article class="card">
+    <div class="symbol">🌙</div>
+    <h3>آخرین سخنان</h3>
+    <p>سخنان حکمت‌آمیز درباره زندگی، ایمان و قرآن کریم.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="prophets">
+ <div class="container">
+  <h2 class="section-title">داستان پیامبران علیهم‌السلام</h2>
+  <div class="title-line"></div>
+  <p class="section-subtitle">
+   روایت زندگی پیامبران الهی و درس‌های ایمان، صبر و مهربانی.
+  </p>
+  <div class="cards">
+   <article class="card"><div class="symbol">🌿</div><h3>حضرت آدم علیه‌السلام</h3><p>آغاز آفرینش انسان و داستان نخستین پیامبر.</p></article>
+   <article class="card"><div class="symbol">🚢</div><h3>حضرت نوح علیه‌السلام</h3><p>دعوت به ایمان و پایداری در راه حق.</p></article>
+   <article class="card"><div class="symbol">🔥</div><h3>حضرت ابراهیم علیه‌السلام</h3><p>توحید، یقین و تسلیم در برابر خداوند.</p></article>
+   <article class="card"><div class="symbol">✨</div><h3>حضرت موسی علیه‌السلام</h3><p>مبارزه با ستم و دعوت به پرستش خداوند.</p></article>
+   <article class="card"><div class="symbol">🕊</div><h3>حضرت عیسی علیه‌السلام</h3><p>رحمت، حکمت و نشانه‌های الهی.</p></article>
+   <article class="card"><div class="symbol">🌹</div><h3>حضرت محمد ﷺ</h3><p>خاتم پیامبران و الگوی رحمت و اخلاق نیک.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="creator">
+ <div class="container">
+  <div class="panel">
+   <h2>رابطه انسان با آفریدگار</h2>
+   <p>
+    رابطه انسان با پروردگار، رابطه‌ای بر پایه شناخت، محبت، توکل،
+    دعا و بندگی است. انسان با یاد خداوند آرامش می‌یابد و با
+    نیکی به بندگان او، راه رشد و سعادت را می‌پیماید.
+   </p>
+   <p>
+    هدف این بخش، اندیشیدن درباره آفرینش، نعمت‌های الهی،
+    مسئولیت انسان و راه‌های نزدیک‌شدن به پروردگار است.
+   </p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="hadith">
+ <div class="container">
+  <h2 class="section-title">احادیث نبوی</h2>
+  <div class="title-line"></div>
+  <div class="quote">
+   <h2>سخنی از پیامبر رحمت ﷺ</h2>
+   <p>«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ»</p>
+   <small>ارزش اعمال به نیت‌ها بستگی دارد.</small>
+   <p>حدیثی درباره اهمیت نیت پاک در زندگی و کردار انسان.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="library">
+ <div class="container">
+  <h2 class="section-title">کتابخانه جهان دانش</h2>
+  <div class="title-line"></div>
+  <p class="section-subtitle">فضایی برای مطالعه، جست‌وجو و گسترش دانش.</p>
+  <div class="book-list">
+   <div class="book"><h3>کتاب‌های دینی</h3><p>قرآن، حدیث، عقاید، اخلاق و معارف اسلامی.</p></div>
+   <div class="book"><h3>کتاب‌های علمی</h3><p>دانش‌های طبیعی، فناوری و دستاوردهای علمی.</p></div>
+   <div class="book"><h3>تاریخ و تمدن</h3><p>تاریخ ملت‌ها، تمدن‌ها و شخصیت‌های برجسته.</p></div>
+   <div class="book"><h3>ادبیات و فرهنگ</h3><p>شعر، داستان، زبان و میراث فرهنگی.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="science">
+ <div class="container">
+  <h2 class="section-title">علم و دانش</h2>
+  <div class="title-line"></div>
+  <div class="cards">
+   <article class="card"><div class="symbol">🔬</div><h3>علوم طبیعی</h3><p>شناخت طبیعت، جهان و قوانین آفرینش.</p></article>
+   <article class="card"><div class="symbol">💻</div><h3>فناوری</h3><p>آشنایی با فناوری‌های نو و دنیای دیجیتال.</p></article>
+   <article class="card"><div class="symbol">🌌</div><h3>نجوم و فضا</h3><p>سفر در شگفتی‌های آسمان و کیهان.</p></article>
+   <article class="card"><div class="symbol">🧠</div><h3>دانش و اندیشه</h3><p>تقویت تفکر، خلاقیت و قدرت یادگیری.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="culture">
+ <div class="container">
+  <h2 class="section-title">فرهنگ و تمدن</h2>
+  <div class="title-line"></div>
+  <div class="cards">
+   <article class="card"><div class="symbol">🏛</div><h3>تمدن‌های تاریخی</h3><p>نگاهی به تمدن‌های بزرگ جهان.</p></article>
+   <article class="card"><div class="symbol">🎨</div><h3>هنر و ادبیات</h3><p>زیبایی هنر، شعر و آفرینش ادبی.</p></article>
+   <article class="card"><div class="symbol">🌍</div><h3>فرهنگ ملت‌ها</h3><p>شناخت آداب و میراث فرهنگی جوامع.</p></article>
+   <article class="card"><div class="symbol">🤝</div><h3>جامعه و انسان</h3><p>همزیستی، مسئولیت و احترام متقابل.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="container">
+  <div class="welcome">
+   <h2>ارتباط با جهان دانش</h2>
+   <p>پیشنهادها و دیدگاه‌های شما می‌تواند در بهترشدن این مجموعه کمک کند.</p>
+   <p>جهان دانش؛ برای آموختن، اندیشیدن و ساختن آینده‌ای روشن‌تر.</p>
+  </div>
+ </div>
+</section>
+
 </main>
-<footer><strong>جهان دانش</strong><p>دنیای علم، ایمان و آگاهی</p><p>«وَقُلْ رَبِّ زِدْنِي عِلْمًا»</p><small>تمام حقوق برای جهان دانش محفوظ است.</small></footer>
-<script>
-const API='https://api.alquran.cloud/v1';
-const $=id=>document.getElementById(id);
-const surahSelect=$('surah'),versesBox=$('verses'),status=$('quranStatus'),audio=$('audio');
-let surahs=[],verses=[],currentSurah=1,currentIndex=0,playing=false,activeAyahIndex=-1,playRequestId=0,translationEdition='fa.makarem',tafsirEdition='';
-const reciterNames={'ar.alafasy':'مشاری العفاسی','ar.minshawi':'محمد صدیق منشاوی','ar.abdurrahmaansudais':'عبدالرحمن السدیس','ar.mahermuaiqly':'ماهر المعیقلی','ar.hudhaify':'علی حذیفی','ar.muhammadayyoub':'محمد ایوب','ar.saoodshuraym':'سعود الشریم','ar.abdulbasitmurattal':'عبدالباسط عبدالصمد'};
-async function api(path){const r=await fetch(API+path);if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.code!==200)throw new Error(j.status||'API error');return j.data;}
-function say(t){status.textContent=t}
-function toFaDigits(value){return String(value).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);}
-function updateAyahSelector(){
- const sel=$('ayahSelect');
- sel.innerHTML='';
- if(!verses.length){sel.disabled=true;const o=document.createElement('option');o.value='';o.textContent='ابتدا سوره را انتخاب کنید';sel.appendChild(o);return;}
- sel.disabled=false;
- const first=document.createElement('option');first.value='';first.textContent='شماره آیه موردنظر را انتخاب کنید';sel.appendChild(first);
- verses.forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent='آیه '+toFaDigits(v.number);sel.appendChild(o)});
- sel.value='';
+
+<footer>
+ <div class="container">
+  <h2>جهان دانش</h2>
+  <p>دریچه‌ای به سوی قرآن، علم، فرهنگ و آگاهی</p>
+  <div class="footer-links">
+   <a href="#home">صفحه اصلی</a>
+   <a href="#quran">قرآن کریم</a>
+   <a href="#religion">معارف اسلامی</a>
+   <a href="#library">کتابخانه</a>
+   <a href="#contact">ارتباط با ما</a>
+  </div>
+  <div class="copyright">
+   © تمامی حقوق محفوظ است | جهان دانش
+  </div>
+ </div>
+</footer>
+
+<script>// منوی موبایل
+const menuToggle = document.getElementById('menuToggle');
+const navInner = document.getElementById('navInner');
+
+menuToggle.addEventListener('click', () => {
+ navInner.classList.toggle('open');
+});
+
+document.querySelectorAll('.nav-inner a').forEach(link => {
+ link.addEventListener('click', () => navInner.classList.remove('open'));
+});
+
+// عناصر قرآن
+const surahSelect = document.getElementById('surahSelect');
+const ayahNumber = document.getElementById('ayahNumber');
+const ayahList = document.getElementById('ayahList');
+const quranStatus = document.getElementById('quranStatus');
+const ayahPanel = document.getElementById('ayahPanel');
+const quranAudio = document.getElementById('quranAudio');
+
+let currentSurah = null;
+let currentAyahs = [];
+let selectedAyah = null;
+
+const API = 'https://api.alquran.cloud/v1';
+
+// دریافت فهرست سوره‌ها
+async function loadSurahList() {
+ try {
+  quranStatus.textContent = 'در حال دریافت فهرست سوره‌ها...';
+
+  const response = await fetch(API + '/surah');
+  if (!response.ok) throw new Error('خطا در ارتباط');
+
+  const result = await response.json();
+  if (result.code !== 200) throw new Error('فهرست دریافت نشد');
+
+  surahSelect.innerHTML = '<option value="">یک سوره انتخاب کنید</option>';
+
+  result.data.forEach(surah => {
+   const option = document.createElement('option');
+   option.value = surah.number;
+   option.textContent =
+    surah.number + ' - ' + surah.name + ' (' + surah.englishName + ')';
+   surahSelect.appendChild(option);
+  });
+
+  quranStatus.textContent = 'فهرست ۱۱۴ سوره آماده است.';
+
+ } catch (error) {
+  quranStatus.textContent =
+   'دریافت فهرست ممکن نشد. اتصال اینترنت را بررسی کنید و دوباره صفحه را باز کنید.';
+ }
 }
-function updateBottomAyahSelector(){
- const sel=$('bottomAyah');sel.innerHTML='';
- if(!verses.length){sel.disabled=true;sel.innerHTML='<option value="">ابتدا سوره را انتخاب کنید</option>';return;}
- sel.disabled=false;const first=document.createElement('option');first.value='';first.textContent='شماره آیه را انتخاب کنید';sel.appendChild(first);
- verses.forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent='آیه '+toFaDigits(v.number);sel.appendChild(o)});
- sel.value='';
+
+// دریافت آیات سوره
+async function loadSurah() {
+ const number = surahSelect.value;
+
+ if (!number) {
+  quranStatus.textContent = 'لطفاً ابتدا یک سوره انتخاب کنید.';
+  return;
+ }
+
+ ayahList.innerHTML = '';
+ ayahPanel.classList.remove('show');
+ currentSurah = Number(number);
+
+ quranStatus.textContent = 'در حال دریافت آیات سوره...';
+
+ try {
+  const response = await fetch(API + '/surah/' + number + '/editions/quran-uthmani');
+
+  if (!response.ok) throw new Error('خطا در دریافت آیات');
+
+  const result = await response.json();
+  currentAyahs = result.data[0].ayahs;
+
+  renderAyahs();
+
+  quranStatus.textContent =
+   'سوره با موفقیت دریافت شد. تعداد آیات: ' + currentAyahs.length;
+
+ } catch (error) {
+  quranStatus.textContent =
+   'دریافت آیات ناموفق بود. لطفاً اتصال اینترنت را بررسی کنید.';
+ }
 }
-function jumpToAyah(index){
- if(index==='')return;
- const i=Number(index);if(!Number.isInteger(i)||!verses[i])return;
- if(activeAyahIndex>=0&&activeAyahIndex!==i){playRequestId++;audio.pause();audio.removeAttribute('src');audio.load();activeAyahIndex=-1;playing=false;updateAyahPlayButtons();updateSurahPlayButton();}
- currentIndex=i;
- document.querySelectorAll('.verse.selected').forEach(x=>x.classList.remove('selected'));
- document.querySelectorAll('.verse.verse-playing').forEach(x=>x.classList.remove('verse-playing'));
- const article=versesBox.querySelector('.verse[data-index="'+i+'"]');
- if(article){article.classList.add('selected');article.scrollIntoView({behavior:'smooth',block:'center'});}
- $('audioLabel').textContent='سوره '+currentSurah+' • آیه '+verses[i].number+'؛ برای ترجمه، تفسیر یا تلاوت از گزینه‌های همان آیه استفاده کنید.';
- say('به آیه '+verses[i].number+' رفتید. اکنون می‌توانید ترجمه، تفسیر یا تلاوت همان آیه را انتخاب کنید.');
+
+// نمایش آیات
+function renderAyahs() {
+ ayahList.innerHTML = '';
+
+ currentAyahs.forEach(ayah => {
+  const item = document.createElement('div');
+  item.className = 'ayah';
+  item.id = 'ayah-' + ayah.numberInSurah;
+
+  const number = document.createElement('span');
+  number.className = 'ayah-number';
+  number.textContent = ayah.numberInSurah;
+
+  const text = document.createElement('div');
+  text.className = 'ayah-text';
+  text.textContent = ayah.text;
+
+  const hint = document.createElement('div');
+  hint.className = 'ayah-hint';
+  hint.textContent = 'برای شنیدن تلاوت، ترجمه و تفسیر لمس کنید';
+
+  item.appendChild(number);
+  item.appendChild(text);
+  item.appendChild(hint);
+
+  item.addEventListener('click', () => selectAyah(ayah.numberInSurah));
+
+  ayahList.appendChild(item);
+ });
 }
-async function init(){
- try{
-  surahs=await api('/surah');surahSelect.innerHTML='';
-  surahs.forEach(s=>{const label=String(s.number).padStart(3,'0')+' ـ '+s.name+' | '+s.englishName+' ('+s.numberOfAyahs+' آیه)';const o=document.createElement('option');o.value=s.number;o.textContent=label;surahSelect.appendChild(o);const b=document.createElement('option');b.value=s.number;b.textContent=label;$('bottomSurah').appendChild(b)});
-  say('فهرست هر ۱۱۴ سوره آماده است. سوره موردنظر را انتخاب کنید.');
- }catch(e){say('دریافت فهرست سوره‌ها ممکن نشد؛ اتصال اینترنت را بررسی کنید.')}
- try{
-  const editions=await api('/edition?format=text&type=tafsir&language=fa');
-  const sel=$('tafsir');sel.innerHTML='<option value="">تفسیر را پس از انتخاب آیه دریافت کن</option>';
-  editions.forEach(ed=>{const o=document.createElement('option');o.value=ed.identifier;o.textContent=ed.name||ed.englishName||ed.i
+
+// انتخاب آیه
+async function selectAyah(number) {
+ const ayah = currentAyahs.find(item => item.numberInSurah === number);
+ if (!ayah) return;
+
+ selectedAyah = ayah;
+
+ document.querySelectorAll('.ayah').forEach(item => {
+  item.classList.remove('selected');
+ });
+
+ const selectedElement = document.getElementById('ayah-' + number);
+ if (selectedElement) selectedElement.classList.add('selected');
+
+ document.getElementById('selectedAyahTitle').textContent =
+  'آیه شماره ' + number;
+
+ document.getElementById('translationText').classList.add('hidden');
+ document.getElementById('tafsirText').classList.add('hidden');
+
+ ayahPanel.classList.add('show');
+
+ document.getElementById('translationContent').textContent =
+  'برای دریافت ترجمه، دکمه نمایش ترجمه را انتخاب کنید.';
+
+ document.getElementById('tafsirContent').textContent =
+  'تفسیر تفصیلی این آیه هنوز در این نسخه به منبع تفسیری متصل نشده است.';
+
+ ayahNumber.value = number;
+
+ ayahPanel.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// رفتن به آیه
+document.getElementById('goAyahBtn').addEventListener('click', () => {
+ const number = Number(ayahNumber.value);
+
+ if (!currentSurah) {
+  quranStatus.textContent = 'ابتدا یک سوره را انتخاب و نمایش دهید.';
+  return;
+ }
+
+ if (!number || number < 1 || number > currentAyahs.length) {
+  quranStatus.textContent = 'شماره آیه معتبر نیست.';
+  return;
+ }
+
+ selectAyah(number);
+});
+
+// نمایش سوره
+document.getElementById('loadSurahBtn').addEventListener('click', loadSurah);
+
+// پخش تلاوت آیه
+document.getElementById('playAyahBtn').addEventListener('click', () => {
+ if (!selectedAyah) return;
+
+ const reciter = document.getElementById('reciterSelect').value;
+ const surah = String(currentSurah).padStart(3, '0');
+ const ayah = String(selectedAyah.numberInSurah).padStart(3, '0');
+
+ quranAudio.src =
+  'https://everyayah.com/data/' + reciter + '/' + surah + ayah + '.mp3';
+
+ quranAudio.play().catch(() => {
+  quranStatus.textContent = 'پخش صدا ممکن نشد. اتصال اینترنت را بررسی کنید.';
+ });
+});
+
+// پخش تلاوت کامل سوره
+document.getElementById('playSurahBtn').addEventListener('click', () => {
+ if (!currentSurah) {
+  quranStatus.textContent = 'ابتدا یک سوره را انتخاب کنید.';
+  return;
+ }
+
+ const firstAyah = currentAyahs[0];
+ if (firstAyah) selectAyah(firstAyah.numberInSurah);
+
+ document.getElementById('playAyahBtn').click();
+
+ quranStatus.textContent =
+  'تلاوت از آیه اول آغاز می‌شود. برای ادامه سوره، آیات را جداگانه انتخاب کنید.';
+});
+
+// ترجمه آیه
+document.getElementById('translationBtn').addEventListener('click', async () => {
+ if (!selectedAyah) return;
+
+ const content = document.getElementById('translationContent');
+ content.textContent = 'در حال دریافت ترجمه...';
+
+ document.getElementById('translationText').classList.remove('hidden');
+
+ try {
+  const response = await fetch(
+   API + '/ayah/' + selectedAyah.number + '/editions/fa.makarem'
+  );
+
+  if (!response.ok) throw new Error('ترجمه دریافت نشد');
+
+  const result = await response.json();
+  content.textContent = result.data.text;
+
+ } catch (error) {
+  content.textContent = 'دریافت ترجمه ممکن نشد. لطفاً بعداً دوباره تلاش کنید.';
+ }
+});
+
+// تفسیر
+document.getElementById('tafsirBtn').addEventListener('click', () => {
+ document.getElementById('tafsirText').classList.remove('hidden');
+});
+
+// بستن پنل آیه
+document.getElementById('closeAyahPanel').addEventListener('click', () => {
+ ayahPanel.classList.remove('show');
+});
+
+// ذخیره محل مطالعه
+document.getElementById('bookmarkBtn').addEventListener('click', () => {
+ if (!currentSurah || !selectedAyah) {
+  quranStatus.textContent = 'ابتدا یک آیه را انتخاب کنید.';
+  return;
+ }
+
+ const bookmark = {
+  surah: currentSurah,
+  ayah: selectedAyah.numberInSurah
+ };
+
+ try {
+  localStorage.setItem('jahanDaneshBookmark', JSON.stringify(bookmark));
+  quranStatus.textContent = 'محل مطالعه شما ذخیره شد.';
+ } catch (error) {
+  quranStatus.textContent = 'ذخیره‌سازی در این مرورگر ممکن نشد.';
+ }
+});
+
+// ادامه مطالعه
+document.getElementById('resumeBtn').addEventListener('click', async () => {
+ try {
+  const saved = localStorage.getItem('jahanDaneshBookmark');
+
+  if (!saved) {
+   quranStatus.textContent = 'هنوز محل مطالعه‌ای ذخیره نشده است.';
+   return;
+  }
+
+  const bookmark = JSON.parse(saved);
+  surahSelect.value = bookmark.surah;
+
+  await loadSurah();
+  selectAyah(bookmark.ayah);
+
+ } catch (error) {
+  quranStatus.textContent = 'بازیابی محل مطالعه ممکن نشد.';
+ }
+});
+
+// آغاز برنامه
+loadSurahList();
+
+</script>
+</body>
+</html>
