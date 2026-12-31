@@ -1406,4 +1406,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else run();
 })();
 </script>
+
+ 
+<!-- پنل مدیریت آزمایشی جهان دانش -->
+<style>
+#jd-admin{position:fixed;bottom:18px;left:15px;z-index:99999;font-family:Tahoma}
+#jd-admin button{background:#101e43;color:#f0d58b;border:1px solid #d7b66b;border-radius:12px;padding:12px;margin:4px;font-size:14px}
+#jd-admin-box{display:none;background:#101e43;color:#fff;padding:18px;border:2px solid #d7b66b;border-radius:15px;width:270px;max-width:85vw}
+#jd-admin-box h3{color:#f0d58b;text-align:center}
+#jd-admin-box p{font-size:13px;line-height:2}
+</style>
+<div id="jd-admin">
+<button onclick="document.getElementById('jd-admin-box').style.display='block'">⚙️ پنل مدیریت</button>
+<div id="jd-admin-box">
+<h3>مدیریت جهان دانش</h3>
+<p>نسخه آزمایشی پنل مدیریت</p>
+<button onclick="alert('بخش ایجاد، در مرحله بعد فعال می‌شود.')">ایجاد بخش</button>
+<button onclick="alert('بخش ویرایش، در مرحله بعد فعال می‌شود.')">ویرایش بخش</button>
+<button onclick="alert('حذف هنوز غیرفعال است.')">مدیریت حذف</button>
+<button onclick="alert('پشتیبان‌گیری در مرحله بعد ساخته می‌شود.')">پشتیبان‌گیری</button>
+<button onclick="document.getElementById('jd-admin-box').style.display='none'">بستن پنل</button>
+</div>
+</div>
+<!-- پایان پنل آزمایشی -->
+
 </body></html>
