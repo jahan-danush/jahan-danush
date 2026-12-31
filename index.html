@@ -1112,7 +1112,7 @@ function showIndependentTafsir(title,meta,text,language='ar',state=''){
 }
 async function verseAction(i,act,article){
  currentIndex=i;const v=verses[i],detail=$('detail-'+i);article.classList.add('selected');
- if(act==='play'){if(activeAyahIndex===i){stop();return}playing=true;playAyah(i);return}
+ if(act==='play'){if(activeAyahIndex===i){stop();return}playing=false;playAyah(i);return}
  if(act==='mark'){saveBookmark(i);detail.classList.add('show');detail.innerHTML='<h4>نشانه مطالعه ذخیره شد</h4><p>سوره '+currentSurah+'، آیه '+v.number+'</p>';return}
  if(act==='share'){await shareAyah(i);return}
  detail.classList.add('show');detail.innerHTML='<p>در حال دریافت…</p>';
