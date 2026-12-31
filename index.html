@@ -1430,4 +1430,37 @@ else run();
 </div>
 <!-- پایان پنل آزمایشی -->
 
+ 
+<!-- مدیریت ایجاد بخش‌های جدید -->
+<div id="jd-create" style="display:none;position:fixed;inset:0;background:#0009;z-index:100000;align-items:center;justify-content:center">
+<div style="background:#101e43;color:white;border:2px solid #d7b66b;border-radius:15px;padding:20px;width:85%;max-width:340px;font-family:Tahoma">
+<h3 style="color:#d7b66b;text-align:center">ایجاد بخش جدید</h3>
+<input id="jd-new-name" placeholder="نام بخش جدید" style="width:95%;padding:10px;border-radius:8px">
+<button onclick="jdAddSection()">ایجاد بخش</button>
+<button onclick="document.getElementById('jd-create').style.display='none'">بستن</button>
+<div id="jd-section-list"></div>
+</div>
+</div>
+<script>
+function jdAddSection(){
+let n=document.getElementById('jd-new-name').value.trim();
+if(!n){alert('نام بخش را بنویسید');return}
+let a=JSON.parse(localStorage.getItem('jdAdminSections')||'[]');
+a.push(n);
+localStorage.setItem('jdAdminSections',JSON.stringify(a));
+document.getElementById('jd-new-name').value='';
+jdShowSections();
+alert('بخش آزمایشی ذخیره شد');
+}
+function jdShowSections(){
+let a=JSON.parse(localStorage.getItem('jdAdminSections')||'[]');
+document.getElementById('jd-section-list').innerHTML='<hr>'+a.map(x=>'<p>'+x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</p>').join('');
+}
+function jdOpenCreate(){
+document.getElementById('jd-create').style.display='flex';
+jdShowSections();
+}
+</script>
+
+
 </body></html>
