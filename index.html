@@ -1375,4 +1375,35 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 init();
 </script>
+
+ <script>
+(()=>{
+const run=()=>{
+if(document.getElementById('hadith'))return;
+const islam=document.getElementById('islam');
+const library=document.getElementById('library');
+if(!islam||!library)return;
+const nav=document.querySelector('a[href="#islam"]');
+if(nav){
+const a=document.createElement('a');
+a.href='#hadith';
+a.textContent='گنجینه حدیث';
+nav.after(a);
+}
+const section=document.createElement('section');
+section.className='container';
+section.id='hadith';
+section.innerHTML=`<div class="section-title"><span>گنجینه معارف نبوی</span><h2>گنجینه حدیث</h2><p>مطالعه و پژوهش احادیث نبوی بر اساس منابع اهل سنت و جماعت</p></div><div class="cards"><article class="card"><div class="symbol">📚</div><h3>جامع کتب تسعه</h3><p>نه کتاب ارزشمند حدیث</p><p>بخش مطالعه و جست‌وجو در حال آماده‌سازی است.</p></article></div>`;
+library.before(section);
+islam.querySelectorAll('article').forEach(c=>{
+if(c.textContent.includes('احادیث نبوی')){
+c.style.cursor='pointer';
+c.onclick=()=>location.hash='hadith';
+}
+});
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);
+else run();
+})();
+</script>
 </body></html>
